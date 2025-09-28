@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp, FirebaseOptions } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getAuth, setPersistence, browserLocalPersistence } from "firebase/auth";
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -14,9 +14,7 @@ const firebaseConfig: FirebaseOptions = {
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 
-// In a real app, you would use persistence, but for this demo, we'll keep it simple.
-// For example, to enable local persistence:
-// import { browserLocalPersistence, setPersistence } from "firebase/auth";
-// setPersistence(auth, browserLocalPersistence);
+// By default, Firebase uses local persistence. This explicit call ensures it.
+setPersistence(auth, browserLocalPersistence);
 
 export { app, auth };
