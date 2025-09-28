@@ -37,6 +37,7 @@ const formSchema = z.object({
 
 export default function LoginPage() {
   const { loading } = useAuth();
+  const appName = process.env.NEXT_PUBLIC_APP_NAME || "Restaurant POS";
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -83,7 +84,7 @@ export default function LoginPage() {
             <Icons.logo className="h-10 w-10 text-primary" />
           </div>
           <CardTitle className="text-2xl font-bold tracking-tight">
-            ContactConnect
+            {appName}
           </CardTitle>
           <CardDescription>
             Sign in to your account to continue

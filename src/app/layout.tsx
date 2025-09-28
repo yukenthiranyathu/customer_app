@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/components/auth-provider';
 
 export const metadata: Metadata = {
-  title: 'ContactConnect',
-  description: 'Manage your customer contacts with ease.',
+  title: process.env.NEXT_PUBLIC_APP_NAME || 'Restaurant POS',
+  description: 'Manage your restaurant with ease.',
 };
 
 export default function RootLayout({

@@ -10,6 +10,7 @@ import { LogOut } from "lucide-react";
 export function DashboardHeader() {
   const router = useRouter();
   const { toast } = useToast();
+  const appName = process.env.NEXT_PUBLIC_APP_NAME || "Restaurant POS";
 
   const handleLogout = async () => {
     try {
@@ -29,7 +30,7 @@ export function DashboardHeader() {
       <div className="flex items-center gap-2">
         <Icons.logo className="h-6 w-6 text-primary" />
         <h1 className="text-xl font-bold tracking-tight text-foreground">
-          ContactConnect
+          {appName}
         </h1>
       </div>
       <div className="ml-auto">
